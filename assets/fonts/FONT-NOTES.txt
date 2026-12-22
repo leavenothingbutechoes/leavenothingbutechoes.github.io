@@ -1,0 +1,2 @@
+Echo Blackletter: a local display-font adaptation of Noto Sans Math's bold Fraktur alphabet (Copyright 2018 Google LLC, SIL Open Font License 1.1). Ordinary Latin letters map to the font's Fraktur shapes; original capitalization and accessible HTML text remain intact. Derived font renamed and subset for the website. See LICENSE-EchoBlackletter.txt.
+Industrial Metal display treatment: Barlow Condensed Bold Italic (SIL OFL), using tightly spaced heavy uppercase, angular dividers and hard-edged layout; this is a typographic style, not a commercial font named Industrial Metal.

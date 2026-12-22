@@ -1,38 +1,37 @@
-# LEAVE NOTHING BUT ECHOES — V3 / THE ECHO PORTAL
+# LEAVE NOTHING BUT ECHOES — THE ANONYMOUS ERA
+Paket lengkap website GitHub Pages. Ini menggantikan V3 The Echo Portal sebelumnya.
 
-Paket lengkap website statis untuk GitHub Pages. Tema baru hitam-putih dengan The Fallen Angel sebagai emblem utama, navigasi portal kategori dan halaman terpisah.
+## Pemasangan
+1. Simpan salinan repository lama.
+2. Ekstrak ZIP. Upload **isi ZIP** ke root repository `leavenothingbutechoes.github.io`, bukan folder induknya.
+3. Ganti file yang sama. Sertakan semua folder, khususnya `assets/motion`, `assets/fonts`, `account`, dan `.nojekyll`.
+4. Tunggu GitHub Pages selesai deploy, lalu buka halaman utama dan tekan Ctrl+F5 untuk memuat ulang CSS.
+5. Tidak perlu menjalankan SQL ulang atau membuat project Supabase baru.
 
-## Cara update
-1. Simpan salinan repository lama terlebih dahulu.
-2. Ekstrak ZIP; upload isi ZIP ke root repository `leavenothingbutechoes.github.io`, bukan folder ZIP-nya. Ganti file yang namanya sama, termasuk folder dan subfolder. Pertahankan `.nojekyll`.
-3. Tunggu deployment GitHub Pages selesai dan buka URL website. Tekan Ctrl+F5 jika aset lama masih terlihat.
-4. Lihat REMOVE_OLD_FILES.txt untuk pembersihan opsional file lama yang tidak digunakan. Jangan hapus folder account, shop, tickets, gallery, echo-nation atau konfigurasi Supabase.
+## Perubahan visual
+- Portal full-screen sinematik: Fallen Angel dalam visual katedral monokrom, layout poster konser asimetris, delapan menu vertikal dengan hover terdistorsi ringan.
+- Video asli MP4, 1920 × 1080, 24 fps, 12 detik, tanpa audio, dikompresi sekitar 1.4 MB. Efek berasal dari gerakan kamera virtual dan lapisan kabut animasi pada artwork. Video memutar berulang; ada tombol pause/play. Poster tetap tampil jika autoplay diblokir. Preferensi reduced-motion atau data saver tidak mengunduh video. Pada tab tersembunyi video berhenti.
+- Font lokal Echo Blackletter (Fraktur modifikasi dari Noto Sans Math) dan Barlow Condensed Bold Italic sebagai gaya Industrial Metal. Lisensi font disertakan. Tidak memakai font eksternal.
+- Halaman The Band, Discography, Live & Tour, Merchandise, News, Gallery, Echo Nation, Account dan Ticketing Preview memiliki treatment editorial yang sesuai konten.
+- Emblem Fallen Angel asli dan foto enam personel tetap sama; hanya latar atmosferik baru yang dibuat dari referensi emblem. Warna artwork album dan produk tetap sama.
+- Tidak ada perubahan pada data lagu, jadwal, produk, berita, konfigurasi Supabase atau client autentikasi.
 
-## Halaman
-- `index.html` — The Echo Portal
-- `band.html` — enam co-founder, foto grup anonymous era, detail/crop keenam personel dari foto yang sama
-- `music.html` — diskografi, tracklist, pencarian, favorit, link profil Suno
-- `tour.html` — jadwal konsep dan filter; `tickets/index.html` — Ticketing Preview
-- `shop/index.html` — koleksi merchandise, wishlist dan order preview
-- `newsroom.html` — arsip berita; `news.html?article=...` — artikel
-- `gallery/index.html` — foto grup, enam detail profil, artwork dan desain merchandise
-- `echo-nation/index.html` — komunitas
-- `account/index.html` — email login, signup, recovery, profile, saved items
-- `account/reset.html` — password recovery; `account/staff.html` — redirect ke akun biasa
+## Navigasi
+`index.html` portal, `band.html`, `music.html`, `tour.html`, `shop/index.html`, `newsroom.html`, `news.html?article=...`, `gallery/index.html`, `echo-nation/index.html`, `account/index.html`.
+`tickets/index.html` tetap merupakan ticketing preview, bukan tiket konser yang berlaku. Tautan lama seperti /#music, /#band, /#tour tetap dialihkan melalui portal.js. Link profil Suno dan Discord yang ada tidak berubah.
 
-URL lama seperti `/#music`, `/#band`, `/#tour` dialihkan ke halaman yang sesuai. Link Suno dan Discord yang sudah ada dipertahankan. Artwork cover album dan produk tidak diubah; tema UI monokrom tidak memerlukan recolor produk.
-
-## Akun
-Konfigurasi dan client Supabase identik dengan paket sebelumnya. Tidak perlu membuat project baru atau menjalankan SQL ulang. Tidak ada perubahan pada database, RLS, staff-role grants atau email templates.
+## Akun dan recovery
+Project URL, publishable key, RLS, staff-role grants dan email templates tetap seperti paket V3.
 - Site URL: https://leavenothingbutechoes.github.io/
 - Redirect URLs: https://leavenothingbutechoes.github.io/account/index.html dan https://leavenothingbutechoes.github.io/account/reset.html
-- Email provider dan konfirmasi email tetap aktif.
-- UI staff dan pendaftaran MFA baru disederhanakan. Akun yang telah memasang autentikator tetap menjalani verifikasi ketika diperlukan; tidak ada bypass.
-- Jangan menyimpan service_role, secret key, token login atau SMTP password dalam repository.
-- Reset password: request reset dari halaman akun, buka link email di browser yang sama, masukkan kata sandi baru, login kembali.
+- Request reset password, buka link email di browser yang sama, set kata sandi baru, login lagi.
+- Tidak ada UI enrollment MFA baru. Akun yang telah memasang autentikator tetap diverifikasi bila diperlukan.
+- Jangan menyimpan secret key, service_role, token login atau SMTP password dalam repository.
 
-## Pengujian
-Pemeriksaan statis HTML, referensi lokal, syntax JavaScript, parsing JSON, dan tes simulasi client akun lulus. Enam crop menggunakan foto asli yang disetujui, bukan enam pemotretan baru. Browser visual end-to-end dan email reset live belum dijalankan dari workspace ini; lakukan smoke test di deployment.
-
-## Batas fungsi
-Situs merupakan proyek musik dengan artwork karakter dan timeline kreatif. Jadwal konser, ticketing dan order merchandise masih preview; tidak menerima pembayaran maupun membuat tiket/admission atau pesanan sungguhan. Untuk peluncuran merchandise sungguhan, hubungkan proses penjualan dan pembayaran yang sah bersama wali/penanggung jawab yang berwenang. Pilihan mailing tersimpan sebagai preferensi, layanan email mailing belum terhubung.
+## Smoke test setelah deploy
+- Desktop: video homepage berjalan otomatis dan loop; klik Pause motion lalu Play motion.
+- Mobile: menu terbaca, tidak melebar di luar layar, video berjalan bila perangkat mengizinkan. Jika diblokir, poster tetap terlihat.
+- Cek semua delapan kategori, filter, link track, wishlist, galeri, dan tiket preview. Pastikan keenam foto personel sama.
+- Coba login/test reset password menggunakan email sendiri.
+- Paket telah diperiksa statis, file referensi lokal dan JS valid; simulasi client akun dan perilaku pemutar video lulus. Belum diuji langsung di browser deployment karena browser lokal tidak tersedia.
+- Website adalah proyek musik dengan artwork karakter dan timeline kreatif. Tour/ticketing dan order merchandise masih preview. Tidak menerima pembayaran atau membuat tiket maupun pesanan sungguhan. Pilihan mailing tersimpan, layanan mailing belum terhubung.

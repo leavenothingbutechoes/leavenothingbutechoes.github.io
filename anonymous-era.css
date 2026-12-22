@@ -1,0 +1,124 @@
+/* LNBE Anonymous Era — original visual system. */
+@font-face{font-family:EchoBlackletter;src:url('assets/fonts/EchoBlackletter.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:EchoIndustrial;src:url('assets/fonts/BarlowCondensed_700Bold_Italic.ttf') format('truetype');font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:EchoMono;src:url('tickets/fonts/DMMono_400Regular.ttf') format('truetype');font-display:swap}
+:root{--echo-gothic:EchoBlackletter,Georgia,serif;--echo-industrial:EchoIndustrial,Impact,'Arial Narrow',sans-serif;--echo-mono:EchoMono,Consolas,monospace;--display:EchoIndustrial,Impact,'Arial Narrow',sans-serif}
+body{background-color:#080808}
+.v3-header,.header,.sub-header,.ticket-header,.era-account .top{background:#0c0c0c;border-bottom:1px solid #595959;box-shadow:0 2px 28px #0008}
+.v3-brand,.brand,.sub-header .brand,.ticket-brand>span,.era-account .brand{font-family:var(--echo-gothic);font-weight:400;letter-spacing:-.025em;line-height:1.04;text-transform:none}
+.v3-brand span,.brand>span,.sub-header .brand>span{font:400 clamp(16px,1.55vw,25px)/1.04 var(--echo-gothic);letter-spacing:-.025em;max-width:none}
+.brand small,.ticket-brand .brand-sub{font-family:var(--echo-mono);font-size:10px;text-transform:uppercase;line-height:1.25;letter-spacing:.13em}
+.v3-nav a,.header nav a,.sub-nav a,.ticket-nav a,.v3-mobile summary,.v3-mobile nav a,.era-account .top nav a{font-family:var(--echo-industrial);font-weight:700;font-style:italic;font-size:clamp(16px,1.5vw,20px);line-height:1.1;text-transform:uppercase;letter-spacing:.025em}
+.v3-nav a{position:relative;padding:11px 0;color:#ccc}.v3-nav a[aria-current=page],.v3-nav a:hover{color:#fff;border-bottom:2px solid #eee}.v3-mobile summary{border-color:#777;font-size:22px}
+.v3-footer-name,.footer-main h3,.sub-footer strong,.foot-brand strong{font:400 clamp(18px,2vw,26px)/1.1 var(--echo-gothic);letter-spacing:-.02em;text-transform:none}
+.v3-footer,.sub-footer,footer{border-top:1px solid #555}
+.v3-section-page .section{position:relative;isolation:isolate;background-color:#0b0b0b;background-image:repeating-linear-gradient(128deg,transparent 0 110px,#ffffff03 110px 111px,transparent 111px 190px);padding-top:clamp(40px,5vw,80px)}
+.v3-section-page .heading{gap:30px;position:relative;border-bottom:1px solid #656565;padding-bottom:25px;margin-bottom:34px}
+.v3-section-page .heading:after{content:"";position:absolute;bottom:-1px;left:0;width:110px;height:4px;background:#eee;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+.v3-section-page .heading h2,.news-reader-title,.gallery-hero h1,.shop-hero h1,.brother-hero h1,.era-account h1,.era-tickets .hero h1{font-family:var(--echo-gothic);font-size:clamp(45px,6.6vw,92px);font-weight:400;line-height:1.05;letter-spacing:-.045em;text-transform:none;color:#f2f2ef}
+.v3-section-page .heading>p{color:#bbb;max-width:390px;font-size:15px;line-height:1.6}
+.eyebrow,.meta,.micro,.album-type,.newsroom-date,.newsroom-category,.tour-date-month,.tour-date-weekday,.tour-ticket-status,.shop-footnote{letter-spacing:.075em}
+.eyebrow,.newsroom-category,.album-type,.tour-date-month,.store-collection{font-family:var(--echo-mono);font-size:11px;text-transform:uppercase}
+h3,.store-meta h3,.store-heading h2,.tour-schedule h3,.tour-history h3,.tour-festival-info h3,.album-side h3,.track-header h3,.featured-section h3,.band-history h3,.newsroom-archive h3,.newsroom-card-title,.gallery-tile strong,.tour-date-info h4,.roadmap-card strong,.era-tickets h2,.era-account h2,.era-account h3{font-family:var(--echo-industrial);font-weight:700;font-style:italic;text-transform:uppercase;letter-spacing:-.025em;line-height:1.02}
+.button,.primary,.outline,.btn,.tour-clear,.gallery-filters button,.music-filters button,.newsroom-filter,.shop-filters button,.store-tabs button,.filters button,.era-account button,.era-account .secondary,.era-account .text-btn,.variant-button{font-family:var(--echo-industrial);font-weight:700;font-style:italic;font-size:18px;letter-spacing:.04em;text-transform:uppercase;border-radius:0;line-height:1.15}
+.button.primary,.primary,.btn{border-color:#e1e1df}.button.primary:hover,.primary:hover,.btn:hover{filter:brightness(.91)}.text-link,.news-back,.newsroom-read{font-family:var(--echo-industrial);font-weight:700;font-style:italic;font-size:17px;text-transform:uppercase;letter-spacing:.035em}
+input,select,textarea{border-radius:0!important}.gallery-tile,.store-card,.album-catalog-card,.newsroom-card,.band-member-card,.tour-date-row{border-radius:0!important}
+.v3-section-page .section .wrap,.full-gallery,.shop-page .shop-container{max-width:1460px}
+main{animation:era-enter .55s ease both}
+@keyframes era-enter{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+/* BAND — full-width photograph and six equal portrait panels. */
+.era-band .band-group{border:0;background:#080808;position:relative;box-shadow:0 12px 50px #0007;margin-bottom:50px}
+.era-band .band-group:before{content:"";position:absolute;inset:0 0 auto;height:12px;z-index:1;background:repeating-linear-gradient(135deg,#c8c8c85e 0 3px,transparent 3px 9px);pointer-events:none}
+.era-band .band-group>img{width:100%;aspect-ratio:16/8.2;max-height:680px;object-fit:cover;object-position:center 28%;border:1px solid #606060}
+.era-band .band-group figcaption{padding:20px 24px;border:1px solid #555;border-top:0;background:#121212}
+.era-band .band-group h3{font-size:clamp(25px,3vw,41px)}
+.era-band .band-member-grid{gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.era-band .band-member-card{position:relative;background:#121212;border:1px solid #454545;overflow:hidden;transition:border-color .2s,background .2s}
+.era-band .band-member-card:hover{background:#1a1a1a;border-color:#e2e2e2}
+.era-band .band-member-card .portrait-crop{aspect-ratio:4/4.4}
+.era-band .band-member-info{padding:20px 22px;border-top:5px solid #eee}
+.era-band .band-member-info h3{font:italic 700 clamp(34px,3vw,56px)/.95 var(--echo-industrial);margin:8px 0 10px}
+.era-band .band-member-role{font:400 11px/1.35 var(--echo-mono);text-transform:uppercase;letter-spacing:.09em;color:#ddd}
+.era-band .band-member-founder{font-family:var(--echo-mono);color:#ccc;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.era-band .band-note,.era-band .band-history-grid article{border-top:3px solid #bdbdbd;background:#141414}
+.era-band .band-history h3{font-size:clamp(28px,4vw,50px)}
+/* MUSIC — album art separated from industrial track panel. */
+.era-music .section.music{background:radial-gradient(ellipse at 14% 35%,#353535 0%,#101010 32%,#080808 65%);}
+.era-music .discography-cover{border:1px solid #5b5b5b;background:#0c0c0c;padding:21px}
+.era-music .discography-cover .album-cover{box-shadow:0 15px 50px #0009;border:1px solid #8c8c8c}
+.era-music .album-catalog-card{background:#181818;border-color:#686868}
+.era-music .album-catalog-card[aria-pressed=true]{border-color:#ddd;box-shadow:inset 0 -4px #ddd}
+.era-music .music-content .track-panel{background:#111;border:1px solid #666;border-top:5px solid #d2d2d2}
+.era-music .music-track-row{border-color:#444}
+.era-music .featured-track{border-left:4px solid #ccc;background:linear-gradient(120deg,#282828,#151515 85%)}
+.era-music .featured-track-title{font:italic 700 24px/1 var(--echo-industrial)}
+.era-music .album-side h3{font-size:clamp(30px,3.5vw,45px)}
+.era-music .music-track-main{font-weight:700}
+.era-music .track-header h3,.era-music .featured-section h3{font-size:32px}
+/* LIVE — poster composition and hard-edged tour calendar. */
+.era-tour .tour-hero{position:relative;background:#111;border:1px solid #666;border-top:5px solid #ddd;box-shadow:none}
+.era-tour .tour-hero-photo{border-color:#777}
+.era-tour .tour-hero-copy h3{font:italic 700 clamp(38px,5vw,72px)/.9 var(--echo-industrial);letter-spacing:-.04em}
+.era-tour .tour-hero-copy h3 span{font:400 18px/1.15 var(--echo-gothic);text-transform:none;margin-top:8px;letter-spacing:normal}
+.era-tour .tour-notice{background:#252525;border-left:4px solid #eee;border-color:#aaa;color:#f1f1f1}
+.era-tour .tour-date-row{background:#141414;border-left:4px solid #aaa}
+.era-tour .tour-date-row.tour-date-festival{border-left:4px solid #fff;background:#262626}
+.era-tour .tour-date-day{font:italic 700 38px/.9 var(--echo-industrial)}
+.era-tour .tour-date-info h4{font-size:clamp(22px,2.5vw,34px);color:#eee}
+.era-tour .tour-month-heading{font:italic 700 28px/1 var(--echo-industrial);text-transform:uppercase}
+.era-tour .tour-stat-grid strong{font:italic 700 32px/1 var(--echo-industrial)}
+.era-tour .tour-map-panel{border-top:4px solid #ddd}
+/* NEWS — editorial masthead and contrasting article surfaces. */
+.era-news .newsroom-feature{border-top:5px solid #ededed;background:#151515}
+.era-news .newsroom-feature .newsroom-card-title{font:400 clamp(26px,4.2vw,55px)/1.04 var(--echo-gothic);letter-spacing:-.04em;text-transform:none}
+.era-news .newsroom-card:hover{border-color:#eee;background:#202020}
+.era-news .newsroom-card-title{font-size:clamp(24px,2.6vw,36px)}
+.era-reader .news-reader-title{font-size:clamp(36px,6vw,78px);line-height:1.06}
+.era-reader .news-article{border-top:4px solid #eee}
+.era-reader .news-reader-body{max-width:790px;margin-inline:auto}
+/* MERCH — catalog art retains each product's real colorway. */
+.era-shop .shop-hero{background:#171717;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);border-top:4px solid #dedede}
+.era-shop .shop-hero h1{font-size:clamp(45px,5vw,77px);line-height:1.04;letter-spacing:-.04em}
+.era-shop .shop-hero h1 em,.era-community .brother-hero h1 em{font-family:var(--echo-gothic);color:#e4e4e4;font-weight:400;font-style:normal;text-transform:none}
+.era-shop .store-heading h2{font-size:clamp(30px,4vw,55px)}
+.era-shop .store-card{background:#141414;border-color:#555;transition:border-color .2s}
+.era-shop .store-card:hover{border-color:#eee}
+.era-shop .store-meta h3{font-size:27px}
+.era-shop .store-tabs{border-top:3px solid #ddd;background:#101010}
+.era-shop .shop-hero>img{object-fit:contain;background:#e5e5e5}
+.era-shop .store-image img{filter:none}
+.era-shop .store-notice,.era-shop .preview-strip{font-weight:600}
+/* GALLERY — a monochrome photographic exhibition. */
+.era-gallery .gallery-hero{border:1px solid #777;border-top:5px solid #eee;background:#111;overflow:hidden}
+.era-gallery .gallery-hero h1{font-size:clamp(43px,5vw,75px);line-height:1.02;text-transform:none}
+.era-gallery .gallery-tile{background:#131313;border-color:#555;border-bottom:3px solid #bdbdbd}
+.era-gallery .gallery-tile:hover{border-color:#eee}
+.era-gallery .gallery-tile strong{font-size:25px}
+.era-gallery .gallery-tool{border-block:1px solid #6a6a6a;padding-block:14px;margin-block:28px}
+.era-gallery .gallery-tile .portrait-crop{filter:grayscale(1)}
+/* ECHO NATION — gothic sculpture as a secondary backdrop. */
+.era-community .brother-hero{background:linear-gradient(90deg,#070707f5 0%,#0b0b0bdd 43%,#090909a8 100%),url('assets/motion/fallen-angel-poster.webp') center/cover;border-bottom:3px solid #aaa}
+.era-community .brother-hero h1{font-size:clamp(40px,5vw,76px);line-height:1.04;letter-spacing:-.04em}
+.era-community .brother-hero-inner>img{max-width:320px;border:1px solid #bdbdbd}
+.era-community .chapter-card,.era-community .benefit-grid article{border-top:4px solid #bbb;background:#151515}
+.era-community .store-heading h2{font-size:clamp(30px,4vw,52px)}
+/* ACCOUNT and ticketing — visual only; no changes to the account logic. */
+.era-account .art{background:#101010}
+.era-account .art-bg{object-position:35% center}
+.era-account .art:after{background:linear-gradient(0deg,#070707f5 0%,#111a 31%,transparent 75%)}
+.era-account .art-copy h1{font-size:clamp(58px,7.8vw,104px);line-height:.98}
+.era-account .art-copy h1 span{color:#eee}
+.era-account h2{font-size:clamp(32px,5vw,60px)}
+.era-account .box{border-top:3px solid #bdbdbd}
+.era-account .panel{background:#0d0d0d}
+.era-account .top .brand{font-size:20px}
+.era-tickets .hero h1,.era-tickets .event-heading h1{font-family:var(--echo-gothic);font-weight:400;text-transform:none;letter-spacing:-.045em;font-size:clamp(39px,5.5vw,85px);line-height:1.05}
+.era-tickets .event-row,.era-tickets .ticket-card{border-left:3px solid #ddd}
+.era-tickets .ticket-nav{font-family:var(--echo-industrial);font-style:italic}
+@media(max-width:1070px){.v3-brand span{font-size:19px}.v3-nav a{font-size:16px}.v3-nav{gap:12px}}
+@media(max-width:800px){.v3-section-page .heading{gap:20px;align-items:start;flex-wrap:wrap}.v3-section-page .heading h2{font-size:clamp(42px,9vw,66px)}.era-band .band-member-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.era-shop .shop-hero{grid-template-columns:1fr}.era-shop .shop-hero>img{min-height:0}.era-community .brother-hero-inner>img{max-width:220px}.era-community .brother-hero-inner{gap:22px}.era-gallery .gallery-hero h1{font-size:clamp(38px,8vw,60px)}}
+@media(max-width:480px){.v3-brand span,.sub-header .brand>span,.brand>span{font-size:17px}.era-band .band-group>img{aspect-ratio:3/2}.era-band .band-member-grid{gap:9px}.era-band .band-member-info{padding:13px 11px}.era-band .band-member-info h3{font-size:35px}.era-band .band-member-role{font-size:10px}.era-band .band-member-founder{font-size:9px}.era-music .discography-cover{padding:14px}.era-music .music-content .track-panel{padding-inline:12px}.button,.primary,.outline,.btn,.music-filters button,.shop-filters button,.gallery-filters button{font-size:16px}.era-shop .shop-hero-copy{padding:23px}.era-shop .shop-hero h1{font-size:45px}.era-account .art-copy h1{font-size:60px}.era-community .brother-hero h1{font-size:43px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.era-tickets .ticket-brand>span{white-space:normal;overflow-wrap:normal;max-width:230px}
+@media(max-width:840px){.era-tickets .ticket-brand>span{max-width:180px}}
+@media(max-width:520px){.era-tickets .ticket-brand>span{max-width:150px;font-size:15px}}
