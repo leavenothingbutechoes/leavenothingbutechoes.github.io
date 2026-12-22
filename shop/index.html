@@ -3,18 +3,24 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff"><meta name="description" content="Explore Leave Nothing But Echoes's merchandise collections and create a local order preview.">
-<title>LEAVE NOTHING BUT ECHOES | Merchandise</title><link rel="icon" type="image/png" sizes="256x256" href="../assets/lnbe-sigil-20261222.png?v=lnbe02">
-<link rel="shortcut icon" href="../favicon.ico?v=lnbe02">
+<title>LEAVE NOTHING BUT ECHOES | Merchandise</title><link rel="icon" type="image/png" sizes="256x256" href="../assets/lnbe-sigil-20261222.png?v=lnbe03">
+<link rel="shortcut icon" href="../favicon.ico?v=lnbe03">
 <link rel="apple-touch-icon" href="../assets/lnbe-touch-20261222.png">
-<link rel="stylesheet" href="../styles.css?v=lnbe02"><link rel="stylesheet" href="../marble.css?v=lnbe02"><link rel="stylesheet" href="../shop.css?v=lnbe02">
-<script src="../shop-data.js?v=lnbe02" defer></script><script src="../shop-ui.js?v=lnbe02" defer></script><script src="shop.js?v=lnbe02" defer></script>
-<link rel="stylesheet" href="../lnbe.css?v=lnbe02">
+<link rel="stylesheet" href="../styles.css?v=lnbe03"><link rel="stylesheet" href="../marble.css?v=lnbe03"><link rel="stylesheet" href="../shop.css?v=lnbe03">
+
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
+<script defer src="../account/config.js?v=lnbe03"></script>
+<script defer src="../account/client.js?v=lnbe03"></script>
+<script defer src="../account/favorites.js?v=lnbe03"></script>
+<script src="../shop-data.js?v=lnbe03" defer></script><script src="../shop-ui.js?v=lnbe03" defer></script><script src="shop.js?v=lnbe03" defer></script>
+<link rel="stylesheet" href="../lnbe.css?v=lnbe03">
+<link rel="stylesheet" href="../account/link.css?v=lnbe03">
 </head>
 <body class="shop-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="sub-header">
  <a class="brand" href="../index.html" aria-label="LEAVE NOTHING BUT ECHOES official website"><img src="../assets/lnbe-sigil-20261222.png" alt=""><span>LEAVE NOTHING BUT ECHOES<small>MERCHANDISE</small></span></a>
- <nav class="sub-nav" aria-label="Website navigation"><a href="../index.html">Band site</a><a href="../index.html#music">Music</a><a href="../tickets/index.html">Tour</a><a href="../echo-nation/index.html">Echo Nation</a></nav>
+ <nav class="sub-nav" aria-label="Website navigation"><a href="../index.html">Band site</a><a href="../index.html#music">Music</a><a href="../tickets/index.html">Tour</a><a href="../echo-nation/index.html">Echo Nation</a><a class="account-nav-link" href="../account/index.html">Account</a></nav>
  <a class="button outline sub-cta" href="#bag" data-page-link="bag">Bag <span id="header-bag-count">0</span></a>
 </header>
 <div class="preview-strip">MERCHANDISE PREVIEW <span>Design mockups · No payments, shipping or real orders</span></div>
@@ -40,7 +46,7 @@
   </div>
   <p class="shop-results" id="product-results" role="status"></p><div id="store-grid" class="store-grid"></div>
  </section>
- <section id="store-wishlist" class="store-section" hidden aria-labelledby="wishlist-title"><div class="store-heading"><div><h2 id="wishlist-title">Your wishlist.</h2><p>Your favorites are saved on this browser.</p></div></div><div id="wishlist-grid" class="store-grid"></div></section>
+ <section id="store-wishlist" class="store-section" hidden aria-labelledby="wishlist-title"><div class="store-heading"><div><h2 id="wishlist-title">Your wishlist.</h2><p>Sign in to sync your wishlist, or save it locally as a guest.</p></div></div><div id="wishlist-grid" class="store-grid"></div></section>
  <section id="store-bag" class="store-section" hidden aria-labelledby="bag-title"><div class="store-heading"><div><h2 id="bag-title">Your bag.</h2><p>Review items, change quantities or remove a variant.</p></div></div><div id="bag-content"></div></section>
  <section id="store-orders" class="store-section" hidden aria-labelledby="orders-title"><div class="store-heading"><div><h2 id="orders-title">Order previews.</h2><p>Saved on this browser only. These are not actual orders.</p></div></div><div id="order-content"></div></section>
  <noscript><p class="store-notice">JavaScript is required to browse this interactive catalog. No payments are accepted.</p></noscript>

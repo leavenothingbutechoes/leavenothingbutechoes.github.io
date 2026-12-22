@@ -108,11 +108,8 @@ const $$ = (s, scope=document) => [...scope.querySelectorAll(s)];
    favorite.type='button';favorite.dataset.favoriteId=track.id;
    favorite.setAttribute('aria-label',(isFavorite?'Remove from favorites: ':'Add to favorites: ')+track.title);
    favorite.setAttribute('aria-pressed',String(isFavorite));
-   favorite.addEventListener('click',()=>{
-    const key=trackKey(track);
-    if(favorites.has(key)) favorites.delete(key); else favorites.add(key);
-    try{localStorage.setItem(storageKey,JSON.stringify([...favorites]))}catch{}
-    renderTracks();
+   favorite.addEventListener('click',async()=>{
+    await favoriteBridge.toggle(trackKey(track));
     const next=[...list.querySelectorAll('[data-favorite-id]')].find(b=>b.dataset.favoriteId===track.id);
     if(next)next.focus({preventScroll:true});
     else $('.music-filters [data-music-filter="favorites"]').focus({preventScroll:true});
@@ -154,6 +151,17 @@ const $$ = (s, scope=document) => [...scope.querySelectorAll(s)];
  search.addEventListener('input',()=>{if(!selected) selected=visibleTracks()[0]?.id||null;renderTracks()});
  $$('.music-filters button').forEach(button=>button.addEventListener('click',()=>{mode=button.dataset.musicFilter;selected=visibleTracks()[0]?.id||null;renderTracks()}));
  fillAlbum();renderTracks();
+ const note=$('.music-note');
+ const favoriteBridge=window.LNBEFavorites.connect('track',()=>{
+  try{const data=JSON.parse(localStorage.getItem(storageKey)||'[]');return Array.isArray(data)?data.filter(x=>typeof x==='string'):[]}catch{return []}
+ },ids=>{try{localStorage.setItem(storageKey,JSON.stringify(ids));return true}catch{return false}},(ids,state)=>{
+  favorites=new Set(ids);renderTracks();
+  if(state.mode==='signed-in')note.textContent=state.issue||'Favorites are synced to your account.';
+  else if(state.mode==='loading')note.textContent='Connecting account…';
+  else if(state.mode==='error')note.textContent=state.issue||'Account unavailable.';
+  else note.textContent='Sign in to sync favorites across devices, or save locally as a guest.';
+ },message=>{note.textContent=message;note.setAttribute('role','status')});
+ window.addEventListener('storage',e=>{if(e.key===storageKey)favoriteBridge.refreshGuest()});
 })();
 const dialog=$('#dialog'), dialogContent=$('#dialog-content');
 let lastFocus;

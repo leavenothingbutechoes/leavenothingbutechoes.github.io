@@ -6,13 +6,15 @@ let saved=S.savedIds(),bag=S.cart(),history=S.orders(),view='catalog',active=nul
 function status(message){const node=$('store-status');node.textContent=message;node.classList.add('visible');clearTimeout(timer);timer=setTimeout(()=>node.classList.remove('visible'),4200);}
 function persist(key,value){const ok=S.write(key,value);if(!ok)status('Browser storage unavailable; changes only last during this visit.');return ok;}
 function counts(){$('wish-count').textContent=saved.length;for(const id of ['bag-count','header-bag-count'])$(id).textContent=S.count(bag);}
-function toggle(id,rerender=true){
- const previously=saved.includes(id);saved=previously?saved.filter(x=>x!==id):[...saved,id];
- if(persist(S.KEYS.saved,saved))status(previously?'Removed from wishlist.':'Saved to wishlist.');
- counts();
- for(const node of document.querySelectorAll('[data-save-id]'))if(node.dataset.saveId===id)stampHeart(node,S.byId(id),saved);
- if(active?.product.id===id&&$('detail-save')){$('detail-save').textContent=saved.includes(id)?'♥ Saved':'♡ Save';$('detail-save').setAttribute('aria-pressed',String(saved.includes(id)));}
- if(view==='wishlist'&&rerender&&!$('product-dialog').open){renderWishlist();document.querySelector('#wishlist-grid [data-save-id]')?.focus();}
+async function toggle(id,rerender=true){
+ await favoriteBridge.toggle(id);
+ if(view==='wishlist'&&rerender&&!$('product-dialog').open)document.querySelector('#wishlist-grid [data-save-id]')?.focus();
+}
+function updateSaved(ids){
+ saved=ids;counts();
+ for(const node of document.querySelectorAll('[data-save-id]'))stampHeart(node,S.byId(node.dataset.saveId),saved);
+ if(active&&$('detail-save')){$('detail-save').textContent=saved.includes(active.product.id)?'♥ Saved':'♡ Save';$('detail-save').setAttribute('aria-pressed',String(saved.includes(active.product.id)));}
+ if(view==='wishlist'&&!$('product-dialog').open)renderWishlist();
 }
 for(const collection of S.collections){const o=el('option','',collection);o.value=collection;$('collection-filter').append(o);}
 const query=new URLSearchParams(location.search);const requestedCollection=query.get('collection');if(S.collections.includes(requestedCollection))$('collection-filter').value=requestedCollection;
@@ -95,6 +97,7 @@ function review(){
 function renderOrders(){const root=$('order-content');root.replaceChildren();if(!history.length){root.append(empty('No saved order previews.','Create a preview from your bag to see it here.',link('Explore catalog','button primary','#catalog')));return;}
  for(const order of history){const a=el('article','order-card'),head=el('div','order-head'),info=el('div');info.append(el('p','store-collection','SAVED PREVIEW'),el('h3','',order.ref.replace(/^TVT-P-/,'LNBE-P-')),el('p','',new Date(order.date).toLocaleString('en-US')+' · '+S.count(order.lines)+' items'));head.append(info,el('strong','',S.money(S.total(order.lines))+' sample total'));const details=el('details');details.append(el('summary','','View preview items'),reviewList(order.lines),el('p','','Payment due: $0.00 · No order placed.'));a.append(head,details);root.append(a);}
 }
-window.addEventListener('storage',e=>{if([S.KEYS.saved,S.KEYS.cart,S.KEYS.orders].includes(e.key)){saved=S.savedIds();bag=S.cart();history=S.orders();if($('review-dialog').open){closeDialog('review-dialog');status('Your bag changed in another tab. Review it again.');}counts();showView(view);}});
+window.addEventListener('storage',e=>{if([S.KEYS.saved,S.KEYS.cart,S.KEYS.orders].includes(e.key)){favoriteBridge.refreshGuest();bag=S.cart();history=S.orders();if($('review-dialog').open){closeDialog('review-dialog');status('Your bag changed in another tab. Review it again.');}counts();showView(view);}});
+const favoriteBridge=window.LNBEFavorites.connect('merchandise',S.savedIds,ids=>S.write(S.KEYS.saved,ids),updateSaved,status);
 showView(location.hash.slice(1));const product=S.byId(query.get('product'));if(product)openProduct(product);
 })();
