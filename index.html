@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore the music, world and community of LEAVE NOTHING BUT ECHOES, an original rock music project.">
+<meta name="theme-color" content="#ffffff">
+<title>LEAVE NOTHING BUT ECHOES | Official Website</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="LEAVE NOTHING BUT ECHOES">
+<meta property="og:description" content="Discover the music, six founders, artwork and ECHO NATION.">
+<meta property="og:image" content="https://thevelfet.github.io/assets/band-cathedral.webp">
+<meta property="og:image:width" content="1536">
+<meta property="og:image:height" content="1024">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="256x256" href="assets/lnbe-sigil-20261222.png?v=lnbe02">
+<link rel="shortcut icon" href="favicon.ico?v=lnbe02">
+<link rel="apple-touch-icon" href="assets/lnbe-touch-20261222.png">
+<link rel="stylesheet" href="styles.css?v=lnbe02">
+<link rel="stylesheet" href="marble.css?v=lnbe02">
+<script src="music-data.js?v=lnbe02" defer></script>
+<link rel="stylesheet" href="shop.css?v=lnbe02">
+<script src="shop-data.js?v=lnbe02" defer></script>
+<script src="shop-ui.js?v=lnbe02" defer></script>
+<script src="main-merch.js?v=lnbe02" defer></script>
+<script src="app.js?v=lnbe02" defer></script>
+<script src="newsroom.js?v=lnbe02" defer></script>
+<script src="tour.js?v=lnbe02" defer></script>
+<script>if(location.hash==="#brotherhood"){history.replaceState(null,"","#echo-nation")}</script>
+<link rel="stylesheet" href="lnbe.css?v=lnbe02">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topline"><span>THE BEAUTIFUL CHAOS ERA</span><span class="topline-separator"></span><span>ENDLESS ECHOES</span></div>
+<header class="header" id="top">
+ <a href="#home" class="brand" aria-label="Leave Nothing But Echoes home"><img src="assets/lnbe-sigil-20261222.png" alt=""><span>LEAVE NOTHING BUT ECHOES<small>OFFICIAL WEBSITE</small></span></a>
+ <button class="menu-toggle" aria-label="Open navigation" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
+ <nav id="nav" aria-label="Main navigation">
+  <a href="#home" class="active">Home</a><a href="#music">Music</a><a href="#band">Band</a><a href="#news">News</a><a href="#tour">Tour</a><a href="#merch">Merch</a><a href="#echo-nation">Echo Nation</a><a href="#media">Gallery</a>
+ </nav>
+ <a href="https://discord.gg/BJ2TeWMTJ" target="_blank" rel="noopener noreferrer" class="header-cta">Join ECHO NATION</a>
+</header>
+<main id="main">
+<section class="hero" id="home">
+ <img class="hero-group-photo" src="assets/band-cathedral.webp" alt="Cathedral portrait artwork of the six founders in formal stage clothing" fetchpriority="high" width="1536" height="1024">
+ <div class="hero-inner wrap">
+  <div class="hero-copy">
+   <p class="eyebrow">SIX MEMBERS. ONE SOUND. ENDLESS ECHOES.</p>
+   <h1>LEAVE NOTHING<br><em>BUT ECHOES.</em></h1>
+   <p class="hero-description">Heavy riffs, soaring melodies and six equal creative voices. Discover the music and the world of LEAVE NOTHING BUT ECHOES.</p>
+   <div class="actions"><a class="button primary" href="#music">Explore the music</a><a class="button outline" href="#band">Meet the six</a></div>
+  </div>
+  <a class="hero-record" href="#music"><img src="assets/beautiful-chaos.png" alt="Beautiful Chaos album artwork"><div><strong>BEAUTIFUL CHAOS</strong><span>Debut album · 11 tracks</span></div></a>
+ </div>
+</section>
+<div class="manifesto"><div class="wrap manifesto-inner"><span>EST. 2011</span><div class="rule"></div><p>Six Members. One Sound. <em>Endless Echoes.</em></p><div class="rule"></div><span>USA</span></div></div>
+
+<section id="music" class="section music">
+ <div class="wrap">
+  <div class="heading discography-heading">
+   <div><p class="eyebrow">DISCOGRAPHY</p><h2>The music.</h2></div>
+   <a class="button outline" href="https://suno.com/@thevft" target="_blank" rel="noopener noreferrer">Listen on Suno</a>
+  </div>
+  <div id="album-catalog" class="album-catalog" aria-label="Released albums"></div>
+  <div class="album-chooser" id="album-chooser" hidden>
+   <label for="album-select">Choose an album</label><select id="album-select"></select>
+  </div>
+  <div class="album-layout discography-layout">
+   <div class="album-side discography-cover">
+    <img id="album-cover" src="assets/beautiful-chaos.webp" alt="Beautiful Chaos album cover" class="album-cover" loading="lazy">
+    <p class="album-type" id="album-type">Debut studio album</p>
+    <h3 id="album-title">Beautiful Chaos</h3>
+    <div class="meta" id="album-meta">18 Dec 2012 · 11 tracks</div>
+    <p class="micro" id="album-date-note">Project album chronology.</p>
+    <div class="album-genres" id="album-genres"></div>
+    <p id="album-description">The debut era brings powerful rock and expressive melodies together.</p>
+    <a id="album-download" href="assets/beautiful-chaos.png" class="text-link" download="Leave Nothing But Echoes - Beautiful Chaos.png">Download cover artwork</a>
+   </div>
+   <div class="music-content">
+    <div class="featured-section" id="featured-section">
+     <h3>Featured tracks</h3>
+     <div class="featured-tracks" id="featured-tracks"></div>
+    </div>
+    <div class="track-panel">
+     <div class="track-header"><div><h3>Tracklist</h3><p id="track-count">11 tracks</p></div><label class="search-label"><span class="sr-only">Search tracks</span><input id="track-search" type="search" placeholder="Search tracks..." autocomplete="off"></label></div>
+     <div class="music-filters" role="group" aria-label="Filter tracks">
+      <button type="button" data-music-filter="all" aria-pressed="true">All tracks</button>
+      <button type="button" data-music-filter="featured" aria-pressed="false">Featured</button>
+      <button type="button" data-music-filter="favorites" aria-pressed="false">Favorites <span id="music-favorite-count">0</span></button>
+     </div>
+     <p id="music-results" class="music-results" role="status" aria-live="polite"></p>
+     <div id="track-list" class="track-list"></div>
+     <p class="micro music-note">Favorites are saved on this device. Listen to the band's releases on the official Suno profile.</p>
+    </div>
+   </div>
+  </div>
+  <details class="release-plan">
+   <summary>Recording roadmap <span>Planned albums</span></summary>
+   <p>Future records in the project chronology. Titles, tracklists and cover art will be added when each album is completed.</p>
+   <div id="release-roadmap" class="release-roadmap"></div>
+  </details>
+  <noscript><p class="music-note">Enable JavaScript to browse albums and tracks.</p></noscript>
+ </div>
+</section>
+
+<section id="band" class="section band">
+ <div class="wrap">
+  <div class="heading"><div><p class="eyebrow">THE BAND</p><h2>Meet the six.</h2></div><p>The project’s band history begins in the United States in 2011. Six co-founders, six equal creative voices. Every member shapes LEAVE NOTHING BUT ECHOES.</p></div>
+  <figure class="band-group">
+   <img src="assets/band-corridor.webp?v=lnbe02" alt="Group artwork featuring Riven, Zarek, Veyron, Kairo, Drax and Kaizen" width="1536" height="1024" loading="lazy">
+   <figcaption><div><h3>Six Members. One Sound.</h3><p>Endless Echoes.</p></div><span>2011 · UNITED STATES</span></figcaption>
+  </figure>
+  <div class="band-member-grid" aria-label="The six founding band members">
+   <article class="band-member-card">
+    <img class="band-member-portrait" src="assets/member-riven.webp?v=lnbe02" alt="Character portrait of Riven" loading="lazy" width="512" height="512">
+    <div class="band-member-info"><p class="band-member-role">Drums</p><h3>Riven</h3><p class="band-member-bio">Dynamic rhythms, expressive fills and powerful drums.</p><span class="band-member-founder">Co-founder</span><button class="member-profile-open" type="button">View profile <span aria-hidden="true">↗</span></button></div>
+   </article>
+   <article class="band-member-card">
+    <img class="band-member-portrait" src="assets/member-zarek.webp?v=lnbe02" alt="Character portrait of Zarek" loading="lazy" width="512" height="512">
+    <div class="band-member-info"><p class="band-member-role">Lead Guitar</p><h3>Zarek</h3><p class="band-member-bio">Melodic solos and technical lead passages.</p><span class="band-member-founder">Co-founder</span><button class="member-profile-open" type="button">View profile <span aria-hidden="true">↗</span></button></div>
+   </article>
+   <article class="band-member-card">
+    <img class="band-member-portrait" src="assets/member-veyron.webp?v=lnbe02" alt="Character portrait of Veyron" loading="lazy" width="512" height="512">
+    <div class="band-member-info"><p class="band-member-role">Lead Vocals</p><h3>Veyron</h3><p class="band-member-bio">Expressive melodies, powerful vocals and dynamic intensity.</p><span class="band-member-founder">Co-founder</span><button class="member-profile-open" type="button">View profile <span aria-hidden="true">↗</span></button></div>
+   </article>
+   <article class="band-member-card">
+    <img class="band-member-portrait" src="assets/member-kairo.webp?v=lnbe02" alt="Character portrait of Kairo" loading="lazy" width="512" height="512">
+    <div class="band-member-info"><p class="band-member-role">Rhythm Guitar</p><h3>Kairo</h3><p class="band-member-bio">Driving riffs, chord progressions and the guitar sound.</p><span class="band-member-founder">Co-founder</span><button class="member-profile-open" type="button">View profile <span aria-hidden="true">↗</span></button></div>
+   </article>
+   <article class="band-member-card">
+    <img class="band-member-portrait" src="assets/member-drax.webp?v=lnbe02" alt="Character portrait of Drax" loading="lazy" width="512" height="512">
+    <div class="band-member-info"><p class="band-member-role">Bass</p><h3>Drax</h3><p class="band-member-bio">Low-end weight, groove and rhythmic drive.</p><span class="band-member-founder">Co-founder</span><button class="member-profile-open" type="button">View profile <span aria-hidden="true">↗</span></button></div>
+   </article>
+   <article class="band-member-card">
+    <img class="band-member-portrait" src="assets/member-kaizen.webp?v=lnbe02" alt="Character portrait of Kaizen" loading="lazy" width="512" height="512">
+    <div class="band-member-info"><p class="band-member-role">Keys / Multi-instrumentalist</p><h3>Kaizen</h3><p class="band-member-bio">Atmospheric textures, keys and progressive arrangements.</p><span class="band-member-founder">Co-founder</span><button class="member-profile-open" type="button">View profile <span aria-hidden="true">↗</span></button></div>
+   </article>
+  </div>
+  <div class="band-note"><span class="swatch white"></span><span class="swatch black"></span><div><strong>One signature stage identity.</strong><p>White for the lead vocalist. Black for the five instrumentalists. Equal members, regardless of role.</p></div></div>
+  <div class="band-history"><h3>Our story.</h3><div class="band-history-grid">
+    <article><span>2011</span><h4>Six founders</h4><p>The band story starts in the United States. All six members share creative leadership.</p></article>
+    <article><span>2012</span><h4>Beautiful Chaos</h4><p>Debut record in the project chronology, with ten original tracks and an alternate version of TiMe.</p></article>
+    <article><span>2013–2016</span><h4>Next chapters</h4><p>Three more albums are in the recording roadmap, with further releases planned beyond 2016.</p></article>
+  </div></div>
+  <p class="micro band-concept-note">The six founders · Generated character artwork · Creative project chronology</p>
+ </div>
+</section>
+
+<section id="news" class="section news newsroom">
+ <div class="wrap">
+  <div class="heading newsroom-heading"><div><p class="eyebrow">LEAVE NOTHING BUT ECHOES</p><h2>Newsroom.</h2></div><p>Official project announcements, music releases, the band and ECHO NATION.</p></div>
+  <div id="news-featured" class="newsroom-featured" aria-label="Featured news"></div>
+  <div id="news-archive" class="newsroom-archive">
+   <div class="newsroom-archive-heading"><h3>All news</h3><label class="newsroom-search"><span class="sr-only">Search news</span><input type="search" id="news-search" placeholder="Search news…" autocomplete="off"></label></div>
+   <div id="news-categories" class="newsroom-filters" role="group" aria-label="Filter news by category"></div>
+   <p class="newsroom-results" id="news-results" role="status" aria-live="polite">Loading articles…</p>
+   <div class="newsroom-grid" id="news-list"></div>
+   <div class="newsroom-more"><button class="button outline" type="button" id="news-more" hidden>Load more articles</button></div>
+  </div>
+  <noscript><p>Enable JavaScript to read the Newsroom. You can still explore the band's <a href="https://suno.com/@thevft">music</a> and <a href="https://discord.gg/BJ2TeWMTJ">community</a>.</p></noscript>
+ </div>
+</section>
+
+<section id="tour" class="section tour tour-system">
+ <div class="wrap">
+  <div class="heading"><div><p class="eyebrow">LIVE</p><h2>On the road.</h2></div><p>North America · Spring 2017</p></div>
+  <div class="tour-notice">Ticketing Preview · Tour dates and appearances unconfirmed; no ticket sales.</div>
+  <div class="tour-hero">
+   <div class="tour-hero-photo"><img src="assets/band-backstage.webp" alt="Ascension Tour promotional artwork of the six members"></div>
+   <div class="tour-hero-copy">
+    <p class="eyebrow">LEAVE NOTHING BUT ECHOES PRESENTS</p>
+    <h3>THE ASCENSION<span>North American Tour 2017</span></h3>
+    <p>April 7 – June 11, 2017</p>
+    <p class="tour-hero-description">A headline tour itinerary across North America, planned to celebrate the fourth studio album and earlier music.</p>
+    <div class="tour-stat-grid"><div><strong>20</strong><span>Dates</span></div><div><strong>2</strong><span>Countries</span></div><div><strong>1</strong><span>Festival</span></div></div>
+    <div class="actions"><a href="#tour-dates" class="button primary">Explore tour dates</a><a href="tickets/index.html" class="button outline">Open Ticketing Preview</a></div>
+   </div>
+  </div>
+  <div class="tour-festival-feature">
+   <img src="assets/echo-sigil.png" alt="" loading="lazy">
+   <div class="tour-festival-info"><p class="eyebrow">FESTIVAL REFERENCE</p><h3>Carolina Rebellion 2017</h3><p>May 7, 2017 · Concord, North Carolina, USA</p><p class="micro">Rock City Campgrounds at Charlotte Motor Speedway</p></div>
+   <a href="tickets/index.html?event=carolina-rebellion" class="button outline tour-ticket" id="tour-festival-ticket">EVENT INFO</a>
+  </div>
+  <div class="tour-schedule" id="tour-dates">
+   <div class="tour-schedule-heading"><div><p class="eyebrow">APRIL — JUNE 2017</p><h3>Tour schedule</h3></div><p>April 7 – June 11 · USA & Canada</p></div>
+   <div class="tour-filters" aria-label="Filter tour dates">
+    <label><span>Search</span><input id="tour-search" type="search" placeholder="City, region, festival…" autocomplete="off"></label>
+    <label><span>Country</span><select id="tour-country"><option value="all">All countries</option><option value="US">United States</option><option value="CA">Canada</option></select></label>
+    <label><span>Month</span><select id="tour-month"><option value="all">All months</option><option value="04">April</option><option value="05">May</option><option value="06">June</option></select></label>
+    <label><span>Event type</span><select id="tour-type"><option value="all">All events</option><option value="headline">Headline shows</option><option value="festival">Festivals</option></select></label>
+   </div>
+   <div class="tour-schedule-toolbar"><p id="tour-results" role="status" aria-live="polite">Loading tour dates…</p><button id="tour-reset" type="button" class="tour-clear">Clear filters</button></div>
+   <div class="tour-map-panel">
+    <div class="tour-map-header"><div><h4>Tour route</h4><p class="micro">Schematic map · Select a stop for details.</p></div><span class="tour-map-legend"><span></span> Festival</span></div>
+    <div class="tour-map-scroll" tabindex="0" aria-label="Scrollable tour route map">
+     <div id="tour-map" class="tour-map"><canvas id="tour-map-canvas" width="900" height="470" aria-hidden="true"></canvas><div id="tour-map-pins"></div></div>
+    </div>
+    <div id="tour-map-selection" class="tour-map-selection" aria-live="polite"></div>
+   </div>
+   <div id="tour-list" class="tour-dates-list"></div>
+   <noscript><p>Enable JavaScript to view the tour catalog. No real bookings or ticket sales are offered.</p></noscript>
+  </div>
+  <div class="tour-history">
+   <div><p class="eyebrow">THE ARCHIVE</p><h3>Tour history</h3><p class="section-description">From the opening-act era to the first headline tour itinerary.</p></div>
+   <div id="tour-history-list" class="tour-history-list"><p>Loading archive…</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="merch" class="section merch">
+ <div class="wrap">
+  <div class="heading"><div><p class="eyebrow">LEAVE NOTHING BUT ECHOES COLLECTION</p><h2>Merchandise.</h2></div><p>Turquoise, marble white and black. Explore the band's collection designs.</p></div>
+  <div class="merch-lookbook">
+   <img src="assets/echo-lookbook.webp" alt="Leave Nothing But Echoes merchandise concept collection in turquoise, white and black" loading="lazy">
+   <div class="merch-lookbook-copy">
+    <p class="eyebrow">COLLECTION PREVIEW</p>
+    <h3>The collection.</h3>
+    <p>Five distinct collections, one signature identity.</p>
+    <ul class="collection-names"><li>Echo Sigil</li><li>Deathwing</li><li>The Reaper</li><li>Echo Nation Exclusive</li><li>The Ascension Tour 2017</li></ul>
+   </div>
+  </div>
+  <div class="main-shop-actions"><a class="button primary" href="shop/index.html">Explore the full store</a><a class="button outline" href="shop/index.html#wishlist">Your wishlist</a><a class="button outline" href="shop/index.html#bag">Your bag <span id="main-bag-count">0</span></a></div>
+  <div class="catalog-toolbar"><div class="filters" aria-label="Filter merchandise"><button aria-pressed="true" data-filter="all">All</button><button aria-pressed="false" data-filter="apparel">Apparel</button><button aria-pressed="false" data-filter="collectibles">Collectibles</button><button aria-pressed="false" data-filter="accessories">Accessories</button></div><button class="saved-toggle" id="saved-toggle" aria-pressed="false">♡ Saved <span id="saved-count">0</span></button></div>
+  <div id="catalog" class="catalog"></div>
+  <p class="micro catalog-note">Merchandise preview · View all nine designs, colorways and order previews in the store. No payments or actual orders.</p>
+ </div>
+</section>
+
+<section id="echo-nation" class="echo-nation">
+ <div class="wrap community-layout">
+  <div class="community-art"><img src="assets/echo-sigil.png" alt="The turquoise Echo Sigil on white" loading="lazy"></div>
+  <div class="community-content"><p class="eyebrow">THE GLOBAL COMMUNITY</p><h2>ECHO<br>NATION.</h2><p class="community-motto">One Sound. One Nation. Endless Echoes.</p><p>From album discussions and fan art to worldwide community discussions, ECHO NATION is a place to celebrate the music together. The crossed fingers 🤞 represent our bond.</p><div class="community-links"><div><strong>ECHO NATION WORLDWIDE</strong><span>News, community updates and music discussion</span></div></div><a class="button primary" href="https://discord.gg/BJ2TeWMTJ" target="_blank" rel="noopener noreferrer">Join ECHO NATION on Discord</a> <a class="button outline brother-page-link" href="echo-nation/index.html">Explore ECHO NATION</a></div>
+ </div>
+</section>
+
+<section id="media" class="section media">
+ <div class="wrap">
+  <div class="heading"><div><p class="eyebrow">OFFICIAL ARTWORK</p><h2>Media gallery.</h2></div><a class="button outline" href="gallery/index.html">Explore the full gallery ↗</a></div>
+  <div class="emblem-showcase">
+   <div class="emblem-showcase-art"><img src="assets/fallen-angel.webp" alt="Fallen Angel — a white marble winged sculpture" loading="lazy"></div>
+   <div class="emblem-copy">
+    <p class="eyebrow">THE EMBLEM COLLECTION</p>
+    <h3>The Fallen Angel.</h3>
+    <p>White marble and carved wings. The Fallen Angel captures the graceful, intense side of LEAVE NOTHING BUT ECHOES; the turquoise Echo Sigil is the official mark.</p>
+    <button type="button" class="gallery-item outline" data-image="assets/fallen-angel.webp" data-title="The Fallen Angel">View &amp; download emblem</button>
+   </div>
+  </div>
+  <div class="gallery">
+   <button class="gallery-item" data-image="assets/band-cathedral.webp" data-title="The Six — Cathedral"><img src="assets/band-cathedral.webp" alt="All six members in the cathedral" loading="lazy"><span>Cathedral session <small>Band artwork</small></span></button>
+   <button class="gallery-item" data-image="assets/beautiful-chaos.png" data-title="Beautiful Chaos — Album Artwork"><img src="assets/beautiful-chaos.png" alt="Beautiful Chaos album artwork" loading="lazy"><span>Beautiful Chaos <small>Album artwork</small></span></button>
+   <button class="gallery-item" data-image="assets/echo-sigil.png" data-title="Echo Sigil — Official Logo"><img src="assets/echo-sigil.png" alt="The turquoise Echo Sigil on white" loading="lazy"><span>Echo Sigil <small>Official logo</small></span></button>
+   <button class="gallery-item" data-image="assets/band-corridor.webp?v=lnbe02" data-title="LEAVE NOTHING BUT ECHOES — Six Founding Members"><img src="assets/band-corridor.webp?v=lnbe02" alt="All six LEAVE NOTHING BUT ECHOES founding members" loading="lazy"><span>The Six <small>Band artwork</small></span></button>
+   <button class="gallery-item" data-image="assets/band-lobby.webp" data-title="The Six — Lobby"><img src="assets/band-lobby.webp" alt="All six members in the lobby" loading="lazy"><span>Lobby session <small>Band artwork</small></span></button>
+   <button class="gallery-item" data-image="assets/band-backstage.webp" data-title="The Six — Backstage"><img src="assets/band-backstage.webp" alt="All six members backstage" loading="lazy"><span>Backstage <small>Band artwork</small></span></button>
+  </div>
+ </div>
+</section>
+
+<section id="contact" class="section contact">
+ <div class="wrap contact-inner"><div><p class="eyebrow">GET IN TOUCH</p><h2>Connect with LnBe.</h2><p>Community announcements, press materials and official contact channels.</p></div><div><a href="#news" class="contact-row"><strong>Announcements</strong><span>Band updates</span></a><a href="gallery/index.html" class="contact-row"><strong>Media & assets</strong><span>Official artwork</span></a><a href="#echo-nation" class="contact-row"><strong>Echo Nation</strong><span>Community information</span></a><p class="micro">Management, booking and press email addresses are not configured.</p></div></div>
+</section>
+</main>
+<footer>
+ <div class="wrap footer-main"><div><img src="assets/lnbe-sigil-20261222.png" alt="" class="footer-crest"><h3>LEAVE NOTHING BUT ECHOES</h3><p>Six Members. One Sound. Endless Echoes.</p></div><div><span class="footer-label">EXPLORE</span><a href="#music">Music</a><a href="#band">The band</a><a href="#tour">Tour</a><a href="tickets/index.html">Ticketing Preview</a><a href="shop/index.html">Merchandise</a></div><div><span class="footer-label">COMMUNITY</span><a href="echo-nation/index.html">ECHO NATION</a><a href="#news">News</a><a href="gallery/index.html">Media gallery</a><a href="#contact">Contact</a><a href="https://discord.gg/BJ2TeWMTJ" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://suno.com/@thevft" target="_blank" rel="noopener noreferrer">Suno</a></div><div><span class="footer-label">OUR IDENTITY</span><p>🤞</p><p>Turquoise &amp; marble white.<br>United through music.</p></div></div>
+ <div class="wrap footer-bottom"><span>© 2026 LEAVE NOTHING BUT ECHOES.</span><span>Original music project · Generated character artwork and creative chronology</span><a href="#home">Back to top ↑</a></div>
+</footer>
+
+<dialog id="dialog" aria-labelledby="dialog-title"><button class="dialog-close" aria-label="Close dialog">×</button><div id="dialog-content"></div></dialog>
+<dialog id="tour-dialog" aria-labelledby="tour-dialog-title">
+ <button class="dialog-close tour-dialog-close" type="button" aria-label="Close event details">×</button>
+ <div id="tour-dialog-content"></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
