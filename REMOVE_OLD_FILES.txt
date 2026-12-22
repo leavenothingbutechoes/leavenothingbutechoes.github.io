@@ -16,3 +16,16 @@ assets/products/collections.png
 assets/products/accessories.png
 assets/products/crest.png
 brotherhood/brotherhood.js
+
+V3 — file lama yang tidak lagi digunakan dalam halaman V3:
+app.js
+assets/band-backstage.webp
+assets/band-cathedral.webp
+assets/band-corridor.webp
+assets/band-lobby.webp
+assets/member-riven.webp
+assets/member-zarek.webp
+assets/member-veyron.webp
+assets/member-kairo.webp
+assets/member-drax.webp
+assets/member-kaizen.webp

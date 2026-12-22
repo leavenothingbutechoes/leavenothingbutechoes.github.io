@@ -29,8 +29,8 @@
       "title": "Leave Nothing But Echoes.",
       "publishedOn": "2026-12-21",
       "featured": true,
-      "cover": "assets/band-cathedral.webp",
-      "coverAlt": "Cathedral artwork of the six founders in their signature formal clothing",
+      "cover": "assets/band-anonymous.png",
+      "coverAlt": "Anonymous-era group artwork of the six founding members",
       "summary": "A new name, a new visual identity and the same six equal creative voices.",
       "body": [
         "LEAVE NOTHING BUT ECHOES is the new identity of the music project. The turquoise Echo Sigil and the white Fallen Angel emblem bring its visual language together.",
@@ -39,7 +39,7 @@
       ],
       "link": {
         "label": "Explore the new identity",
-        "href": "index.html#media"
+        "href": "gallery/index.html"
       }
     },
     {
@@ -47,8 +47,8 @@
       "category": "band",
       "title": "Six members. One sound. Endless echoes.",
       "publishedOn": "2026-12-20",
-      "cover": "assets/band-corridor.webp?v=lnbe02",
-      "coverAlt": "Group artwork of the six founding musicians of LEAVE NOTHING BUT ECHOES",
+      "cover": "assets/band-anonymous.png",
+      "coverAlt": "Anonymous-era group artwork of the six founding members",
       "summary": "Meet the six founding members of LEAVE NOTHING BUT ECHOES, united by music and an equal creative vision.",
       "body": [
         "LEAVE NOTHING BUT ECHOES is built around six creative voices. Riven, Zarek, Veyron, Kairo, Drax and Kaizen each bring a distinct musical perspective to the music project, with every member recognized as a co-founder.",
@@ -58,7 +58,7 @@
       ],
       "link": {
         "label": "Meet the band",
-        "href": "index.html#band"
+        "href": "band.html"
       }
     },
     {
@@ -66,8 +66,8 @@
       "category": "announcements",
       "title": "Introducing LEAVE NOTHING BUT ECHOES Newsroom",
       "publishedOn": "2026-12-20",
-      "cover": "assets/band-lobby.webp",
-      "coverAlt": "The six founders in a modern lobby",
+      "cover": "assets/band-anonymous.png",
+      "coverAlt": "Anonymous-era group artwork of the six founding members",
       "summary": "The official website brings music updates, band announcements and Echo Nation information into one place.",
       "body": [
         "Welcome to the Newsroom, the central place to explore updates from LEAVE NOTHING BUT ECHOES project. Announcements, releases, band news, community notes and tour information have their own categories.",
@@ -76,7 +76,7 @@
       ],
       "link": {
         "label": "Explore the Newsroom",
-        "href": "index.html#news"
+        "href": "newsroom.html"
       }
     },
     {
@@ -94,7 +94,7 @@
       ],
       "link": {
         "label": "Explore the discography",
-        "href": "index.html#music"
+        "href": "music.html"
       }
     },
     {
@@ -111,7 +111,7 @@
       ],
       "link": {
         "label": "Explore Echo Nation",
-        "href": "index.html#echo-nation"
+        "href": "echo-nation/index.html"
       }
     },
     {
@@ -135,8 +135,8 @@
       "id": "tour-status",
       "category": "tour",
       "title": "The Ascension Tour 2017",
-      "cover": "assets/band-backstage.webp",
-      "coverAlt": "Ascension Tour promotional artwork of the six members",
+      "cover": "assets/band-anonymous.png",
+      "coverAlt": "Anonymous-era group artwork of the six founding members",
       "summary": "The Ascension Tour: an itinerary across the USA and Canada, including a festival archive reference.",
       "body": [
         "The Ascension Tour itinerary sketches 19 proposed headline dates and one festival archive reference across North America, from April 7 to June 11, 2017.",
@@ -145,7 +145,7 @@
       ],
       "link": {
         "label": "Explore the tour dates",
-        "href": "index.html#tour"
+        "href": "tour.html"
       }
     }
   ]

@@ -1,5 +1,5 @@
-.account-nav-link{font-weight:700!important;color:#007b70!important;text-decoration:none}
-.ticket-nav .account-nav-link{color:#21d7bd!important}
+.account-nav-link{font-weight:700!important;color:#606060!important;text-decoration:none}
+.ticket-nav .account-nav-link{color:#aeaeae!important}
 @media(min-width:961px) and (max-width:1300px){.header nav{gap:11px!important}.header .header-cta{display:none!important}}
 
 @media(max-width:800px){.sub-header .sub-nav{gap:12px;flex-wrap:wrap}}

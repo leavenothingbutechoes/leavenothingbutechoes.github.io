@@ -19,7 +19,7 @@
   const articleUrl = article => 'news.html?article=' + encodeURIComponent(article.id);
   const validId = id => typeof id === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id);
   const localAsset = value => typeof value === 'string' && /^assets\/[a-zA-Z0-9_./-]+(?:\?[a-zA-Z0-9_=&-]+)?$/.test(value) && !value.includes('..');
-  const validLink = value => typeof value === 'string' && /^(?:index\.html#[a-z-]+|gallery\/index\.html|https:\/\/suno\.com\/@thevft|https:\/\/discord\.gg\/BJ2TeWMTJ)$/.test(value);
+  const validLink = value => typeof value === 'string' && /^(?:index\.html#[a-z-]+|(?:index|music|band|tour|newsroom)\.html|(?:gallery|shop|echo-nation)\/index\.html|https:\/\/suno\.com\/@thevft|https:\/\/discord\.gg\/BJ2TeWMTJ)$/.test(value);
   let categories = [], articles = [];
   const labelFor = article => categories.find(c => c.id === article.category)?.label || 'News';
   async function loadCatalog() {
@@ -138,7 +138,7 @@
     if(!article) {
       document.title='Article not found | LEAVE NOTHING BUT ECHOES';
       articleRoot.append(element('h1','news-reader-title','Article not found.'),element('p','news-reader-lead','This article may no longer be available.'));
-      const back=element('a','button outline','Browse all news');back.href='index.html#news';articleRoot.append(back);
+      const back=element('a','button outline','Browse all news');back.href='newsroom.html';articleRoot.append(back);
       return;
     }
     document.title=article.title+' | LEAVE NOTHING BUT ECHOES Newsroom';

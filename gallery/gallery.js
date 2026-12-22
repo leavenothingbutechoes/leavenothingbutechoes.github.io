@@ -1,16 +1,13 @@
 'use strict';
 (()=>{
 const records=[
- ['cathedral','group','Cathedral session','band-cathedral.webp'],
- ['corridor','group','Brick corridor','band-corridor.webp'],
- ['lobby','group','Lobby session','band-lobby.webp'],
- ['backstage','group','Backstage','band-backstage.webp'],
- ['riven','portraits','Riven · Drums','member-riven.webp'],
- ['zarek','portraits','Zarek · Lead guitar','member-zarek.webp'],
- ['veyron','portraits','Veyron · Lead vocals','member-veyron.webp'],
- ['kairo','portraits','Kairo · Rhythm guitar','member-kairo.webp'],
- ['drax','portraits','Drax · Bass','member-drax.webp'],
- ['kaizen','portraits','Kaizen · Keys / Multi-instrumentalist','member-kaizen.webp'],
+ ['anonymous','group','Anonymous era — the six','band-anonymous.png'],
+ ['riven','portraits','Riven · Drums','band-anonymous.png'],
+ ['zarek','portraits','Zarek · Lead guitar','band-anonymous.png'],
+ ['veyron','portraits','Veyron · Lead vocals','band-anonymous.png'],
+ ['kairo','portraits','Kairo · Rhythm guitar','band-anonymous.png'],
+ ['drax','portraits','Drax · Bass','band-anonymous.png'],
+ ['kaizen','portraits','Kaizen · Keys / Multi-instrumentalist','band-anonymous.png'],
  ['beautiful-chaos','artwork','Beautiful Chaos','beautiful-chaos.webp','beautiful-chaos.png'],
  ['echo-sigil','artwork','Echo Sigil','echo-sigil.png'],
  ['fallen-angel','artwork','The Fallen Angel','fallen-angel.webp'],
@@ -31,7 +28,7 @@ function render(){
  $('#gallery-count').textContent=items.length+' images';
  grid.replaceChildren(...items.map(r=>{
   const button=document.createElement('button');button.type='button';button.className='gallery-tile tile-'+r.category;button.id=r.id;
-  const img=document.createElement('img');img.src=r.src;img.alt=r.title;img.loading='lazy';
+  const img=document.createElement(r.category==='portraits'?'div':'img');if(r.category==='portraits'){img.className='portrait-crop portrait-'+r.id;img.setAttribute('role','img');img.setAttribute('aria-label',r.title+' — group portrait detail')}else{img.src=r.src;img.alt=r.title;img.loading='lazy';}
   const title=document.createElement('strong');title.textContent=r.title;
   const category=document.createElement('small');category.textContent=categories[r.category];
   button.append(img,title,category);button.addEventListener('click',()=>open(r));return button;
@@ -41,8 +38,8 @@ function open(record){
  active=record;
  if(!dialog.open){lastFocus=document.activeElement;dialog.showModal();document.body.style.overflow='hidden'}
  $('#gallery-dialog-title').textContent=record.title;
- const img=$('#gallery-dialog-image');img.src=record.download;img.alt=record.title;
- const download=$('#gallery-download');download.href=record.download;download.download='LnBe-'+record.id+'.'+record.download.split('.').pop();
+ const img=$('#gallery-dialog-image'),crop=$('#gallery-dialog-portrait');const portrait=record.category==='portraits';img.hidden=portrait;crop.hidden=!portrait;crop.className='portrait-crop portrait-'+record.id;crop.setAttribute('aria-label',record.title);if(!portrait){img.src=record.download;img.alt=record.title;}
+ const download=$('#gallery-download');download.href=record.download;download.textContent=portrait?'Download group photo':'Download';download.download='LnBe-'+record.id+'.'+record.download.split('.').pop();
  const items=visible();$('#gallery-dialog-count').textContent=(items.indexOf(record)+1)+' / '+items.length;
  $('#gallery-prev').disabled=items.length<2;$('#gallery-next').disabled=items.length<2;
 }
