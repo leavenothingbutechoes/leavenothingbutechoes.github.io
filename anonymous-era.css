@@ -97,7 +97,7 @@ main{animation:era-enter .55s ease both}
 .era-gallery .gallery-tool{border-block:1px solid #6a6a6a;padding-block:14px;margin-block:28px}
 .era-gallery .gallery-tile .portrait-crop{filter:grayscale(1)}
 /* ECHO NATION — gothic sculpture as a secondary backdrop. */
-.era-community .brother-hero{background:linear-gradient(90deg,#070707f5 0%,#0b0b0bdd 43%,#090909a8 100%),url('assets/motion/fallen-angel-poster.webp') center/cover;border-bottom:3px solid #aaa}
+.era-community .brother-hero{background:linear-gradient(90deg,#070707f5 0%,#0b0b0bdd 43%,#090909a8 100%),url('assets/posters/shield.webp') center/cover;border-bottom:3px solid #aaa}
 .era-community .brother-hero h1{font-size:clamp(40px,5vw,76px);line-height:1.04;letter-spacing:-.04em}
 .era-community .brother-hero-inner>img{max-width:320px;border:1px solid #bdbdbd}
 .era-community .chapter-card,.era-community .benefit-grid article{border-top:4px solid #bbb;background:#151515}

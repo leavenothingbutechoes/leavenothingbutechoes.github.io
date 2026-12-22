@@ -29,3 +29,8 @@ assets/member-veyron.webp
 assets/member-kairo.webp
 assets/member-drax.webp
 assets/member-kaizen.webp
+
+# Obsolete V4 motion assets (no longer referenced)
+motion.js
+assets/motion/fallen-angel-loop.mp4
+assets/motion/fallen-angel-poster.webp
